@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio | 29Labs®</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-card: #111111;
+            --bg-input: #1a1a1a;
+            --accent: #ffffff;
+            --accent-dim: rgba(255,255,255,0.7);
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --text-muted: #555555;
+            --border: #222222;
+            --border-hover: #333333;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --error: #ff4444;
+            --radius: 8px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.02) 0%, transparent 50%);
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .login-logo-text {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .login-logo-text span {
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .login-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+        }
+
+        .login-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .login-error {
+            background: rgba(255,68,68,0.1);
+            border: 1px solid rgba(255,68,68,0.3);
+            color: var(--error);
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        /* App Layout */
+        .app {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .app.active {
+            display: block;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg-primary);
+            z-index: 50;
+        }
+
+        .app-logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .app-logo span {
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .app-nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .btn-logout {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .btn-logout:hover {
+            border-color: var(--text-secondary);
+            color: var(--text-primary);
+        }
+
+        /* Main Content */
+        .app-main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+        }
+
+        /* Steps */
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .step-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .step-dot.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .step-dot.completed {
+            background: var(--success);
+            border-color: var(--success);
+            color: var(--bg-primary);
+        }
+
+        .step-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .step-line.completed {
+            background: var(--success);
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .form-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 15px;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-secondary);
+        }
+
+        .btn-generate {
+            background: var(--accent);
+            color: var(--bg-primary);
+            flex: 1;
+        }
+
+        /* Concept Cards */
+        .concepts-grid {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .concept-card {
+            background: var(--bg-input);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .concept-card.selected {
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .concept-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .concept-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .concept-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Output Section */
+        .output-section {
+            margin-bottom: 32px;
+        }
+
+        .output-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .output-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+        }
+
+        .btn-copy {
+            padding: 8px 16px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .btn-copy:hover {
+            border-color: var(--text-secondary);
+            color: var(--text-primary);
+        }
+
+        .btn-copy.copied {
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .output-content {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            color: var(--accent-dim);
+        }
+
+        .output-content.script {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+        }
+
+        /* Loading State */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* History Section */
+        .history-section {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .history-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .history-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .history-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .history-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .history-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .history-name {
+            font-weight: 600;
+        }
+
+        .history-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            border-color: var(--text-secondary);
+            color: var(--text-primary);
+        }
+
+        .btn-icon.delete:hover {
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-header {
+                padding: 16px 20px;
+            }
+
+            .app-main {
+                padding: 40px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 24px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+        }
+
+        /* Tab Navigation for Output */
+        .output-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+            background: var(--bg-input);
+            padding: 4px;
+            border-radius: var(--radius);
+        }
+
+        .output-tab {
+            flex: 1;
+            padding: 12px 16px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .output-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .output-tab.active {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .output-panel {
+            display: none;
+        }
+
+        .output-panel.active {
+            display: block;
+        }
+
+        /* New Project Button */
+        .btn-new-project {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+            transition: all 0.2s;
+            display: none;
+        }
+
+        .btn-new-project:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-new-project.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state-text {
+            font-size: 14px;
+        }
+
+        /* API Key Setup */
+        .api-setup {
+            background: rgba(255,170,0,0.1);
+            border: 1px solid rgba(255,170,0,0.3);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 32px;
+        }
+
+        .api-setup-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--warning);
+            margin-bottom: 8px;
+        }
+
+        .api-setup-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .api-input-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .api-input-row .form-input {
+            flex: 1;
+        }
+
+        .btn-save-api {
+            background: var(--warning);
+            color: var(--bg-primary);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-bg"></div>
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="login-logo-text">29Labs <span>Studio</span></div>
+            </div>
+            <div class="login-box">
+                <h1 class="login-title">Welcome back</h1>
+                <p class="login-subtitle">Sign in to access the content studio</p>
+                
+                <div class="login-error" id="login-error">
+                    Invalid credentials. Please try again.
+                </div>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-input" id="login-username" placeholder="Enter username" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" id="login-password" placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app" id="app">
+        <header class="app-header">
+            <div class="app-logo">29Labs <span>Studio</span></div>
+            <nav class="app-nav">
+                <a href="#" class="nav-link active" onclick="showCreate()">Create</a>
+                <a href="#" class="nav-link" onclick="showHistory()">History</a>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </nav>
+        </header>
+
+        <main class="app-main">
+            <!-- API Key Setup (shown if no API key) -->
+            <div class="api-setup" id="api-setup" style="display: none;">
+                <div class="api-setup-title">⚠️ API Key Required</div>
+                <div class="api-setup-text">Enter your Anthropic API key to enable content generation.</div>
+                <div class="api-input-row">
+                    <input type="password" class="form-input" id="api-key-input" placeholder="sk-ant-...">
+                    <button class="btn btn-save-api" onclick="saveApiKey()">Save Key</button>
+                </div>
+            </div>
+
+            <h1 class="page-title">Content Studio</h1>
+            <p class="page-subtitle">Generate cinematic reel content for cafés worldwide</p>
+
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step-dot active" id="dot-1">1</div>
+                <div class="step-line" id="line-1"></div>
+                <div class="step-dot" id="dot-2">2</div>
+                <div class="step-line" id="line-2"></div>
+                <div class="step-dot" id="dot-3">3</div>
+                <div class="step-line" id="line-3"></div>
+                <div class="step-dot" id="dot-4">4</div>
+            </div>
+
+            <!-- Step 1: Café Info -->
+            <div class="step active" id="step-1">
+                <div class="form-card">
+                    <h2 class="form-card-title">Café Information</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Café Name</label>
+                        <input type="text" class="form-input" id="cafe-name" placeholder="e.g., Trình cà phê">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-input" id="cafe-location" placeholder="e.g., 25 Phạm Hồng Thái, Hải Châu, Đà Nẵng, Vietnam">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Voiceover Language</label>
+                            <select class="form-select" id="cafe-language">
+                                <option value="vi">Vietnamese</option>
+                                <option value="th">Thai</option>
+                                <option value="ja">Japanese</option>
+                                <option value="ko">Korean</option>
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="pt">Portuguese</option>
+                                <option value="id">Indonesian</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Reel Duration</label>
+                            <select class="form-select" id="cafe-duration">
+                                <option value="20">20 seconds</option>
+                                <option value="25">25 seconds</option>
+                                <option value="30" selected>30 seconds</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Additional Notes (optional)</label>
+                        <textarea class="form-input form-textarea" id="cafe-notes" placeholder="Any specific vibe, products to highlight, or special details..."></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-generate" onclick="generateConcepts()">Generate 10 Concepts →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Select Concept -->
+            <div class="step" id="step-2">
+                <div class="form-card">
+                    <h2 class="form-card-title">Select a Concept</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 14px;">Choose the concept that best fits this café's story</p>
+                    
+                    <div class="concepts-grid" id="concepts-grid">
+                        <!-- Concepts will be injected here -->
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="goToStep(1)">← Back</button>
+                        <button class="btn btn-generate" onclick="generateContent()" id="btn-generate-content" disabled>Generate Full Content →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Generated Content -->
+            <div class="step" id="step-3">
+                <div class="form-card">
+                    <h2 class="form-card-title" id="output-cafe-name">Output</h2>
+                    
+                    <div class="output-tabs">
+                        <button class="output-tab active" onclick="showOutputTab('script')">Script</button>
+                        <button class="output-tab" onclick="showOutputTab('shots')">Shots</button>
+                        <button class="output-tab" onclick="showOutputTab('nanobanana')">NanoBanana</button>
+                        <button class="output-tab" onclick="showOutputTab('veo')">Veo 3.1</button>
+                        <button class="output-tab" onclick="showOutputTab('elevenlabs')">ElevenLabs</button>
+                    </div>
+
+                    <div class="output-panel active" id="panel-script">
+                        <div class="output-section">
+                            <div class="output-header">
+                                <span class="output-title">Narration Script</span>
+                                <button class="btn btn-copy" onclick="copyContent('script')">Copy</button>
+                            </div>
+                            <div class="output-content script" id="output-script"></div>
+                        </div>
+                    </div>
+
+                    <div class="output-panel" id="panel-shots">
+                        <div class="output-section">
+                            <div class="output-header">
+                                <span class="output-title">Shot Breakdown</span>
+                                <button class="btn btn-copy" onclick="copyContent('shots')">Copy</button>
+                            </div>
+                            <div class="output-content" id="output-shots"></div>
+                        </div>
+                    </div>
+
+                    <div class="output-panel" id="panel-nanobanana">
+                        <div class="output-section">
+                            <div class="output-header">
+                                <span class="output-title">NanoBanana Prompts (Greig Fraser Style)</span>
+                                <button class="btn btn-copy" onclick="copyContent('nanobanana')">Copy All</button>
+                            </div>
+                            <div class="output-content" id="output-nanobanana"></div>
+                        </div>
+                    </div>
+
+                    <div class="output-panel" id="panel-veo">
+                        <div class="output-section">
+                            <div class="output-header">
+                                <span class="output-title">Veo 3.1 Prompts (with Sound Design)</span>
+                                <button class="btn btn-copy" onclick="copyContent('veo')">Copy All</button>
+                            </div>
+                            <div class="output-content" id="output-veo"></div>
+                        </div>
+                    </div>
+
+                    <div class="output-panel" id="panel-elevenlabs">
+                        <div class="output-section">
+                            <div class="output-header">
+                                <span class="output-title">ElevenLabs Narration (with Emotion Tags)</span>
+                                <button class="btn btn-copy" onclick="copyContent('elevenlabs')">Copy</button>
+                            </div>
+                            <div class="output-content" id="output-elevenlabs"></div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="goToStep(2)">← Back</button>
+                        <button class="btn btn-generate" onclick="generateCaptions()">Generate Captions & Hashtags →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Captions & Hashtags -->
+            <div class="step" id="step-4">
+                <div class="form-card">
+                    <h2 class="form-card-title">Captions & Hashtags</h2>
+                    
+                    <div class="output-tabs">
+                        <button class="output-tab active" onclick="showCaptionTab('instagram')">Instagram</button>
+                        <button class="output-tab" onclick="showCaptionTab('tiktok')">TikTok</button>
+                    </div>
+
+                    <div class="output-panel active" id="panel-instagram">
+                        <div class="output-section">
+                            <div class="output-header">
+                                <span class="output-title">Instagram Caption</span>
+                                <button class="btn btn-copy" onclick="copyContent('ig-caption')">Copy</button>
+                            </div>
+                            <div class="output-content script" id="output-ig-caption"></div>
+                        </div>
+                        <div class="output-section">
+                            <div class="output-header">
+                                <span class="output-title">Instagram Hashtags</span>
+                                <button class="btn btn-copy" onclick="copyContent('ig-hashtags')">Copy</button>
+                            </div>
+                            <div class="output-content" id="output-ig-hashtags"></div>
+                        </div>
+                    </div>
+
+                    <div class="output-panel" id="panel-tiktok">
+                        <div class="output-section">
+                            <div class="output-header">
+                                <span class="output-title">TikTok Caption</span>
+                                <button class="btn btn-copy" onclick="copyContent('tt-caption')">Copy</button>
+                            </div>
+                            <div class="output-content script" id="output-tt-caption"></div>
+                        </div>
+                        <div class="output-section">
+                            <div class="output-header">
+                                <span class="output-title">TikTok Hashtags</span>
+                                <button class="btn btn-copy" onclick="copyContent('tt-hashtags')">Copy</button>
+                            </div>
+                            <div class="output-content" id="output-tt-hashtags"></div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="goToStep(3)">← Back</button>
+                        <button class="btn btn-generate" onclick="saveAndFinish()">Save Project ✓</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div class="history-section" id="history-section" style="display: none;">
+                <h2 class="history-title">Project History</h2>
+                <div class="history-grid" id="history-grid">
+                    <!-- History items will be injected here -->
+                </div>
+            </div>
+        </main>
+
+        <button class="btn-new-project" id="btn-new-project" onclick="startNewProject()">+</button>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" id="loading-text">Generating concepts...</div>
+    </div>
+
+    <script>
+        // ==================== CONFIG ====================
+        const CONFIG = {
+            // Change these credentials
+            username: 'luis',
+            password: '29labs2025',
+            // API Key will be stored in localStorage
+        };
+
+        // ==================== STATE ====================
+        let state = {
+            currentStep: 1,
+            selectedConcept: null,
+            concepts: [],
+            generatedContent: {},
+            captions: {},
+            projects: JSON.parse(localStorage.getItem('29labs-projects')) || [],
+            apiKey: localStorage.getItem('29labs-api-key') || ''
+        };
+
+        // ==================== AUTH ====================
+        function checkAuth() {
+            const isLoggedIn = sessionStorage.getItem('29labs-logged-in');
+            if (isLoggedIn === 'true') {
+                showApp();
+            }
+        }
+
+        function handleLogin(e) {
+            if (e) e.preventDefault();
+            
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            console.log('Login attempt:', username); // Debug
+
+            if (username === CONFIG.username && password === CONFIG.password) {
+                sessionStorage.setItem('29labs-logged-in', 'true');
+                showApp();
+            } else {
+                document.getElementById('login-error').classList.add('show');
+                setTimeout(() => {
+                    document.getElementById('login-error').classList.remove('show');
+                }, 3000);
+            }
+            
+            return false;
+        }
+
+        // Attach login handler when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', handleLogin);
+            }
+            
+            // Also allow Enter key in password field
+            document.getElementById('login-password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleLogin(e);
+                }
+            });
+        });
+
+        function showApp() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('app').classList.add('active');
+            checkApiKey();
+        }
+
+        function logout() {
+            sessionStorage.removeItem('29labs-logged-in');
+            location.reload();
+        }
+
+        // ==================== API KEY ====================
+        function checkApiKey() {
+            if (!state.apiKey) {
+                document.getElementById('api-setup').style.display = 'block';
+            } else {
+                document.getElementById('api-setup').style.display = 'none';
+            }
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('api-key-input').value.trim();
+            if (key && key.startsWith('sk-')) {
+                state.apiKey = key;
+                localStorage.setItem('29labs-api-key', key);
+                document.getElementById('api-setup').style.display = 'none';
+            } else {
+                alert('Please enter a valid API key starting with sk-');
+            }
+        }
+
+        // ==================== NAVIGATION ====================
+        function goToStep(step) {
+            state.currentStep = step;
+            
+            // Update step dots
+            for (let i = 1; i <= 4; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                const line = document.getElementById(`line-${i}`);
+                
+                dot.classList.remove('active', 'completed');
+                if (i < step) {
+                    dot.classList.add('completed');
+                    dot.innerHTML = '✓';
+                } else if (i === step) {
+                    dot.classList.add('active');
+                    dot.innerHTML = i;
+                } else {
+                    dot.innerHTML = i;
+                }
+
+                if (line) {
+                    line.classList.toggle('completed', i < step);
+                }
+            }
+
+            // Show/hide steps
+            document.querySelectorAll('.step').forEach((s, i) => {
+                s.classList.toggle('active', i + 1 === step);
+            });
+        }
+
+        function showCreate() {
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelector('.nav-link').classList.add('active');
+            document.getElementById('history-section').style.display = 'none';
+            document.getElementById('btn-new-project').classList.remove('show');
+            document.querySelectorAll('.step-indicator, .step').forEach(el => el.style.display = '');
+            document.querySelector('.page-title').textContent = 'Content Studio';
+            document.querySelector('.page-subtitle').textContent = 'Generate cinematic reel content for cafés worldwide';
+        }
+
+        function showHistory() {
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelectorAll('.nav-link')[1].classList.add('active');
+            document.querySelectorAll('.step-indicator, .step').forEach(el => el.style.display = 'none');
+            document.getElementById('history-section').style.display = 'block';
+            document.getElementById('btn-new-project').classList.add('show');
+            document.querySelector('.page-title').textContent = 'Project History';
+            document.querySelector('.page-subtitle').textContent = 'View and manage your generated content';
+            renderHistory();
+        }
+
+        function startNewProject() {
+            showCreate();
+            resetForm();
+            goToStep(1);
+        }
+
+        function resetForm() {
+            document.getElementById('cafe-name').value = '';
+            document.getElementById('cafe-location').value = '';
+            document.getElementById('cafe-notes').value = '';
+            state.selectedConcept = null;
+            state.concepts = [];
+            state.generatedContent = {};
+            state.captions = {};
+        }
+
+        // ==================== OUTPUT TABS ====================
+        function showOutputTab(tab) {
+            document.querySelectorAll('#step-3 .output-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('#step-3 .output-panel').forEach(p => p.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(`panel-${tab}`).classList.add('active');
+        }
+
+        function showCaptionTab(tab) {
+            document.querySelectorAll('#step-4 .output-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('#step-4 .output-panel').forEach(p => p.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(`panel-${tab}`).classList.add('active');
+        }
+
+        // ==================== COPY FUNCTION ====================
+        function copyContent(type) {
+            const contentMap = {
+                'script': 'output-script',
+                'shots': 'output-shots',
+                'nanobanana': 'output-nanobanana',
+                'veo': 'output-veo',
+                'elevenlabs': 'output-elevenlabs',
+                'ig-caption': 'output-ig-caption',
+                'ig-hashtags': 'output-ig-hashtags',
+                'tt-caption': 'output-tt-caption',
+                'tt-hashtags': 'output-tt-hashtags'
+            };
+
+            const element = document.getElementById(contentMap[type]);
+            const text = element.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // ==================== API CALLS ====================
+        function showLoading(text) {
+            document.getElementById('loading-text').textContent = text;
+            document.getElementById('loading-overlay').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading-overlay').classList.remove('active');
+        }
+
+        async function callClaude(systemPrompt, userPrompt) {
+            if (!state.apiKey) {
+                alert('Please set your API key first');
+                return null;
+            }
+
+            try {
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': state.apiKey,
+                        'anthropic-version': '2023-06-01',
+                        'anthropic-dangerous-direct-browser-access': 'true'
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 4096,
+                        system: systemPrompt,
+                        messages: [{ role: 'user', content: userPrompt }]
+                    })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error?.message || 'API request failed');
+                }
+
+                const data = await response.json();
+                return data.content[0].text;
+            } catch (error) {
+                console.error('API Error:', error);
+                alert('API Error: ' + error.message);
+                return null;
+            }
+        }
+
+        // ==================== GENERATE CONCEPTS ====================
+        async function generateConcepts() {
+            const name = document.getElementById('cafe-name').value.trim();
+            const location = document.getElementById('cafe-location').value.trim();
+            const notes = document.getElementById('cafe-notes').value.trim();
+
+            if (!name || !location) {
+                alert('Please enter café name and location');
+                return;
+            }
+
+            showLoading('Generating 10 creative concepts...');
+
+            const systemPrompt = `You are a creative director for 29Labs, a cinematic content studio that creates viral reels for cafés worldwide. Your style is Greig Fraser cinematography - cinematic, moody, beautiful natural light.
+
+Your reels feature "Mia" - a young woman in her mid-20s with dark wavy shoulder-length hair and a nose piercing. She's the face of 29Labs, appearing as a curious traveler exploring cafés around the world.
+
+Generate 10 unique, creative concepts for a 20-30 second reel. Each concept should have a different angle/approach: poetic, ASMR, storytelling, product-focused, cultural, emotional, etc.
+
+IMPORTANT: Return ONLY a valid JSON array with exactly this structure, no other text:
+[
+  {"title": "Concept Title", "description": "2-3 sentence description of the concept, mood, and key moments"},
+  ...
+]`;
+
+            const userPrompt = `Café: ${name}
+Location: ${location}
+${notes ? `Notes: ${notes}` : ''}
+
+Generate 10 unique reel concepts for this café.`;
+
+            const response = await callClaude(systemPrompt, userPrompt);
+            hideLoading();
+
+            if (response) {
+                try {
+                    // Extract JSON from response
+                    const jsonMatch = response.match(/\[[\s\S]*\]/);
+                    if (jsonMatch) {
+                        state.concepts = JSON.parse(jsonMatch[0]);
+                        renderConcepts();
+                        goToStep(2);
+                    } else {
+                        throw new Error('No JSON found in response');
+                    }
+                } catch (e) {
+                    console.error('Parse error:', e);
+                    alert('Error parsing concepts. Please try again.');
+                }
+            }
+        }
+
+        function renderConcepts() {
+            const grid = document.getElementById('concepts-grid');
+            grid.innerHTML = state.concepts.map((concept, i) => `
+                <div class="concept-card" onclick="selectConcept(${i})" id="concept-${i}">
+                    <div class="concept-number">#${i + 1}</div>
+                    <div class="concept-title">${concept.title}</div>
+                    <div class="concept-description">${concept.description}</div>
+                </div>
+            `).join('');
+        }
+
+        function selectConcept(index) {
+            state.selectedConcept = index;
+            document.querySelectorAll('.concept-card').forEach((c, i) => {
+                c.classList.toggle('selected', i === index);
+            });
+            document.getElementById('btn-generate-content').disabled = false;
+        }
+
+        // ==================== GENERATE CONTENT ====================
+        async function generateContent() {
+            if (state.selectedConcept === null) return;
+
+            const name = document.getElementById('cafe-name').value.trim();
+            const location = document.getElementById('cafe-location').value.trim();
+            const language = document.getElementById('cafe-language').value;
+            const duration = document.getElementById('cafe-duration').value;
+            const concept = state.concepts[state.selectedConcept];
+
+            const langNames = {
+                vi: 'Vietnamese', th: 'Thai', ja: 'Japanese', ko: 'Korean',
+                en: 'English', es: 'Spanish', fr: 'French', de: 'German', 
+                pt: 'Portuguese', id: 'Indonesian'
+            };
+
+            showLoading('Generating full content package...');
+
+            const systemPrompt = `You are a content producer for 29Labs. Generate complete production assets for a ${duration}-second cinematic reel.
+
+STYLE GUIDELINES:
+- Cinematography: Greig Fraser style - natural light, soft shadows, shallow depth of field, 35mm lens
+- Character: "Mia" - young woman mid-20s, dark wavy shoulder-length hair, nose piercing, traveler aesthetic
+- Outfit style: Oversized linen shirts, comfortable layers, earth tones
+- Mood: Candid, curious, authentic street photography feel
+
+OUTPUT FORMAT - Return ONLY valid JSON with this exact structure:
+{
+  "script": "The full narration script in ${langNames[language]} (${duration} seconds when read aloud)",
+  "shots": [
+    {"number": 1, "duration": "3s", "description": "Shot description", "framing": "wide/medium/close-up"},
+    ...
+  ],
+  "nanobanana": [
+    "Full NanoBanana prompt for shot 1 in Greig Fraser style...",
+    ...
+  ],
+  "veo": [
+    {"prompt": "Veo 3.1 animation prompt for shot 1", "sound": "Sound design description"},
+    ...
+  ],
+  "elevenlabs": "Full narration with <emotion> tags for ElevenLabs"
+}`;
+
+            const userPrompt = `Café: ${name}
+Location: ${location}
+Language: ${langNames[language]}
+Duration: ${duration} seconds
+Concept: ${concept.title} - ${concept.description}
+
+Generate the complete production package.`;
+
+            const response = await callClaude(systemPrompt, userPrompt);
+            hideLoading();
+
+            if (response) {
+                try {
+                    const jsonMatch = response.match(/\{[\s\S]*\}/);
+                    if (jsonMatch) {
+                        state.generatedContent = JSON.parse(jsonMatch[0]);
+                        renderContent();
+                        document.getElementById('output-cafe-name').textContent = name;
+                        goToStep(3);
+                    } else {
+                        throw new Error('No JSON found');
+                    }
+                } catch (e) {
+                    console.error('Parse error:', e);
+                    alert('Error parsing content. Please try again.');
+                }
+            }
+        }
+
+        function renderContent() {
+            const content = state.generatedContent;
+
+            // Script
+            document.getElementById('output-script').textContent = content.script || '';
+
+            // Shots
+            if (content.shots && Array.isArray(content.shots)) {
+                document.getElementById('output-shots').textContent = content.shots.map(s => 
+                    `SHOT ${s.number} (${s.duration}) - ${s.framing}\n${s.description}`
+                ).join('\n\n');
+            }
+
+            // NanoBanana
+            if (content.nanobanana && Array.isArray(content.nanobanana)) {
+                document.getElementById('output-nanobanana').textContent = content.nanobanana.map((p, i) => 
+                    `--- SHOT ${i + 1} ---\n${p}`
+                ).join('\n\n');
+            }
+
+            // Veo
+            if (content.veo && Array.isArray(content.veo)) {
+                document.getElementById('output-veo').textContent = content.veo.map((v, i) => 
+                    `--- SHOT ${i + 1} ---\nPROMPT: ${v.prompt}\nSOUND: ${v.sound}`
+                ).join('\n\n');
+            }
+
+            // ElevenLabs
+            document.getElementById('output-elevenlabs').textContent = content.elevenlabs || '';
+        }
+
+        // ==================== GENERATE CAPTIONS ====================
+        async function generateCaptions() {
+            const name = document.getElementById('cafe-name').value.trim();
+            const location = document.getElementById('cafe-location').value.trim();
+            const concept = state.concepts[state.selectedConcept];
+
+            showLoading('Researching hashtags & generating captions...');
+
+            const systemPrompt = `You are a social media strategist for 29Labs. Generate optimized captions and hashtags for Instagram and TikTok.
+
+GUIDELINES:
+- Instagram: Longer caption OK, storytelling, call-to-action, 20-30 relevant hashtags (mix of high/medium/low competition)
+- TikTok: Short, punchy, hook-focused, 5-8 trending hashtags
+
+OUTPUT FORMAT - Return ONLY valid JSON:
+{
+  "instagram": {
+    "caption": "The full Instagram caption with emojis and CTA",
+    "hashtags": "#hashtag1 #hashtag2 #hashtag3..."
+  },
+  "tiktok": {
+    "caption": "Short TikTok caption with hook",
+    "hashtags": "#hashtag1 #hashtag2..."
+  }
+}`;
+
+            const userPrompt = `Café: ${name}
+Location: ${location}
+Concept: ${concept.title} - ${concept.description}
+
+Generate platform-optimized captions and trending hashtags for both Instagram and TikTok. Consider location-specific hashtags, coffee/café hashtags, travel hashtags, and aesthetic hashtags.`;
+
+            const response = await callClaude(systemPrompt, userPrompt);
+            hideLoading();
+
+            if (response) {
+                try {
+                    const jsonMatch = response.match(/\{[\s\S]*\}/);
+                    if (jsonMatch) {
+                        state.captions = JSON.parse(jsonMatch[0]);
+                        renderCaptions();
+                        goToStep(4);
+                    }
+                } catch (e) {
+                    console.error('Parse error:', e);
+                    alert('Error parsing captions. Please try again.');
+                }
+            }
+        }
+
+        function renderCaptions() {
+            const captions = state.captions;
+
+            if (captions.instagram) {
+                document.getElementById('output-ig-caption').textContent = captions.instagram.caption || '';
+                document.getElementById('output-ig-hashtags').textContent = captions.instagram.hashtags || '';
+            }
+
+            if (captions.tiktok) {
+                document.getElementById('output-tt-caption').textContent = captions.tiktok.caption || '';
+                document.getElementById('output-tt-hashtags').textContent = captions.tiktok.hashtags || '';
+            }
+        }
+
+        // ==================== SAVE PROJECT ====================
+        function saveAndFinish() {
+            const project = {
+                id: Date.now().toString(),
+                name: document.getElementById('cafe-name').value.trim(),
+                location: document.getElementById('cafe-location').value.trim(),
+                language: document.getElementById('cafe-language').value,
+                duration: document.getElementById('cafe-duration').value,
+                concept: state.concepts[state.selectedConcept],
+                content: state.generatedContent,
+                captions: state.captions,
+                createdAt: new Date().toISOString()
+            };
+
+            state.projects.unshift(project);
+            localStorage.setItem('29labs-projects', JSON.stringify(state.projects));
+
+            alert('Project saved successfully!');
+            showHistory();
+        }
+
+        // ==================== HISTORY ====================
+        function renderHistory() {
+            const grid = document.getElementById('history-grid');
+            
+            if (state.projects.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📁</div>
+                        <div class="empty-state-text">No projects yet. Create your first one!</div>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = state.projects.map(project => {
+                const date = new Date(project.createdAt).toLocaleDateString('en-US', {
+                    month: 'short', day: 'numeric', year: 'numeric'
+                });
+                return `
+                    <div class="history-card" onclick="viewProject('${project.id}')">
+                        <div class="history-info">
+                            <div class="history-name">${project.name}</div>
+                            <div class="history-meta">${project.location} • ${date}</div>
+                        </div>
+                        <div class="history-actions">
+                            <button class="btn-icon delete" onclick="event.stopPropagation(); deleteProject('${project.id}')" title="Delete">×</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function viewProject(id) {
+            const project = state.projects.find(p => p.id === id);
+            if (!project) return;
+
+            // Load project data
+            document.getElementById('cafe-name').value = project.name;
+            document.getElementById('cafe-location').value = project.location;
+            document.getElementById('cafe-language').value = project.language;
+            document.getElementById('cafe-duration').value = project.duration;
+
+            state.concepts = [project.concept];
+            state.selectedConcept = 0;
+            state.generatedContent = project.content;
+            state.captions = project.captions;
+
+            renderContent();
+            renderCaptions();
+            document.getElementById('output-cafe-name').textContent = project.name;
+
+            showCreate();
+            goToStep(3);
+        }
+
+        function deleteProject(id) {
+            if (confirm('Delete this project?')) {
+                state.projects = state.projects.filter(p => p.id !== id);
+                localStorage.setItem('29labs-projects', JSON.stringify(state.projects));
+                renderHistory();
+            }
+        }
+
+        // ==================== INIT ====================
+        checkAuth();
+    </script>
+</body>
+</html>
